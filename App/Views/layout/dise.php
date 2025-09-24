@@ -200,7 +200,6 @@
                 <h2 class="accordion-header" id="headingMedecins">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMedecins">
                         <i class="fas fa-user-md"></i> Médecins
-                        <span class="badge-notification ms-2">3</span>
                     </button>
                 </h2>
                 <div id="collapseMedecins" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
@@ -224,7 +223,6 @@
                 <h2 class="accordion-header" id="headingPatients">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePatients">
                         <i class="fas fa-user-injured"></i> Patients
-                        <span class="badge-notification ms-2">12</span>
                     </button>
                 </h2>
                 <div id="collapsePatients" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
@@ -261,10 +259,10 @@
                 </div>
             </div>
             <?php } ?>
-            <?php
-                if ($_SESSION['profil']->role == 'admin' || $_SESSION['profil']->role == 'medecin') {
+            <!-- //<?php
+                //if ($_SESSION['profil']->role == 'admin' || $_SESSION['profil']->role == 'medecin') {
             ?>
-            <!-- Plannings -->
+             Plannings 
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingPlannings">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePlannings">
@@ -282,7 +280,7 @@
                     </div>
                 </div>
             </div>
-            <?php } ?>
+            <?php //} ?> -->
 
             <!--Rendez vous-->
             <div class="accordion-item">
@@ -296,7 +294,7 @@
                         <a href="App.php?view=rdv">
                             <i class="fas fa-plus text-primary"></i> Demander
                         </a>
-                        <a href="#">
+                        <a href="app.php?view=lrdv">
                             <i class="fas fa-list"></i> Visualiser
                         </a>
                     </div>
@@ -313,9 +311,6 @@
                 <div id="collapseDossiers" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body">
                         <a href="#">
-                            <i class="fas fa-plus text-primary"></i> Ajouter
-                        </a>
-                        <a href="#">
                             <i class="fas fa-list"></i> Visualiser
                         </a>
                     </div>
@@ -327,14 +322,10 @@
                 <h2 class="accordion-header" id="headingConsultations">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConsultations">
                         <i class="fas fa-stethoscope"></i> Consultations
-                        <span class="badge-notification ms-2">5</span>
                     </button>
                 </h2>
                 <div id="collapseConsultations" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body">
-                        <a href="#">
-                            <i class="fas fa-plus text-primary"></i> Ajouter
-                        </a>
                         <a href="#">
                             <i class="fas fa-list"></i> Visualiser
                         </a>
@@ -352,7 +343,7 @@
                 <div id="collapseIA" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body">
                         <a href="#">
-                            <i class="fas fa-play-circle"></i> Lancer l'IA
+                            <i class="fas fa-robot"></i> Demandez a l'IA
                         </a>
                     </div>
                 </div>

@@ -38,7 +38,7 @@
 
         public function find($id)
       {
-        $statement = 'select * from '.$this->tableName.' where status_spec = 0';
+        $statement = 'select * from '.$this->tableName.' where '.$this->idTable.'=? and status_spec = 0';
 
         $data = array(
           $id

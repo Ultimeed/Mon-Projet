@@ -23,7 +23,7 @@
                     <td><?php echo $specialite->nom_spec ?></td>
                     <td class="">
                         <a href="<?php echo 'Controllers/SpecialiteController.php?action=delete&id='.$specialite->id_spec ?>">
-                            <i class="far fa-trash-alt | text-danger"></i>
+                            <i class="fas fa-trash-alt | text-danger"></i>
                         </a>
                                             
                         <a href="<?php echo 'App.php?view=updatespe&id='.$specialite->id_spec ?>">

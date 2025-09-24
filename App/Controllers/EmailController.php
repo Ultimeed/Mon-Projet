@@ -16,11 +16,11 @@
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = 587;
 
-        $mail->setFrom('kepcode237@gmail.com', 'Inscriptions');
-        $mail->addAddress('ashleykenne12@gmail.com', 'Ashley');
+        $mail->setFrom('', 'Teleconsultation');
+        $mail->addAddress('', 'Ashley');
 
         $mail->isHtml(true);
-        $mail->Subject = 'Rapport de semaine';
+        $mail->Subject = 'Confirmation de rendez-vous';
         $mail->Body = '
         
              <!DOCTYPE html>
@@ -74,7 +74,7 @@
         
         
         ';
-        $mail->AltBody = 'ceci est un mail de test';
+        $mail->AltBody = 'ceci est un mail';
 
         $mail->send();
         echo 'Mail envoyer';

@@ -1,7 +1,7 @@
 <div class="main-content col-md-10">
         <header>
             <div class="header-title">
-                <h1>Tableau de bord administrateur</h1>
+                <h1>Tableau de bord <?php if ($_SESSION['profil']->role == 'admin') { ?><?php echo'Administrateur'?>  <?php }?> Medecin</h1>
                 <p>Gestion de la téléconsultation</p>
             </div>
             <button class="help-btn">
@@ -10,32 +10,34 @@
         </header>
         
         <div class="stats-container">
+        <?php
+                if ($_SESSION['profil']->role == 'admin') {
+            ?>
             <div class="stat-card">
                 <i class="fas fa-user-md"></i>
                 <h3>
                     <?php
-                        $medecin = $medecin_model->findAll();
-                            echo count($medecin);
+                        $user  = $user_model->findAll();
+                            echo count($user);
                     ?>
                 </h3>
                 <p>Médecins actifs</p>
             </div>
+            <?php }?>
             <div class="stat-card">
                 <i class="fas fa-user-injured"></i>
                 <h3>
                 <?php
-                       
+                        $patient = $patient_model->findAll();
+                        echo count($patient);
                     ?>
                 </h3>
-                <p>Patients ce mois</p>
+                <p>Patients</p>
             </div>
             <div class="stat-card">
                 <i class="fas fa-calendar-check"></i>
                 <h3>
-                <?php
-                        $medecin = $medecin_model->findAll();
-                            echo count($medecin);
-                    ?>
+                
                 </h3>
                 <p>Consultations aujourd'hui</p>
             </div>
@@ -49,7 +51,7 @@
                     <i class="fas fa-user-md"></i>
                     <span>Médecins</span>
                 </a>
-                <a href="#" class="dashboard-item">
+                <a href="App.php?view=patient" class="dashboard-item">
                     <i class="fas fa-user-injured"></i>
                     <span>Patients</span>
                 </a>

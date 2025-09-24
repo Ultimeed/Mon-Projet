@@ -190,7 +190,13 @@
                     <span class="notification-badge">3</span>
                 </button>
                 <button class="btn btn-outline-primary">
-                    <i class="fas fa-question-circle"></i> Aide
+                <?php
+                echo $_SESSION['profil']->nom
+                ?>
+                </button>
+                <button class="btn btn-outline-primary">
+                    <a href="Controllers/UserController.php?action=deconnexion"><i class="fas fa-power-off"></i>
+                    deconnexion</a>
                 </button>
             </div>
         </div>

@@ -8,9 +8,9 @@
         $nom = $_POST['nom_med'];
         $spec = $_POST['spec_med'];
         $email = $_POST['email_med'];
-        $pass = $_POST['password_med'];
+        $pass = $_POST['pass_med'];
 
-        $result = $medecin_model->create($nom, $spec, $email,$pass);
+        $result = $medecin_model->create($nom, $email, $pass, $spec);
 
         if ($result === 0) {
 
@@ -56,4 +56,38 @@
         }
         
 
+    }
+    
+    if ($action == 'connexion') {
+        $login = $_POST['login'];
+        $password = $_POST['password'];
+
+        $resultLogin = $user_model->findLogin($login,$password);
+        if (!$resultLogin) {
+            $_SESSION['error'] = 'Erreur Login ou mot de passe';
+             header('Location: ../../conn.php');
+        }
+        
+            else {
+                if ($resultLogin->statut_admin == 1) {
+                    $_SESSION['error'] = 'Le personnel est supprimer veuillez contacter l\'admin';
+                     header('Location: ../../conn.php');
+                }
+                else {
+                    $perso = $resultLogin;
+                    session_start();
+                    $_SESSION['profil'] = $perso;
+                    $_SESSION['error'] = 'Bienvenu '.$perso->nom;
+                    header('Location: ../App.php?view=dashboard');
+                }
+            }
+        }
+    
+
+    elseif ($action == 'deconnexion') {
+        session_start();
+        $perso = $_SESSION['profil'];
+        $_SESSION['error'] = 'Aurevoir '.$perso->login;
+        session_destroy();
+        header('Location:../../index.php');
     }

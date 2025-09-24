@@ -173,14 +173,36 @@
         </div>
         
         <div class="card-body">
-            <form action="Controllers/PatientController.php?action=create" method="post" id="medecin-form">
+            <form action="App/Controllers/InscriptionController.php?action=create" method="post" id="medecin-form">
+
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group input-group-icon">
                             <i class="fas fa-user mt-3"></i>
-                            <label for="medecin-nom">Login</label>
-                            <input type="hidden" value="patient" name="role_pat">
-                            <input class="form-control" type="text" id="medecin-nom" name="log_patient" placeholder="Nom d'utilisateur" required>
+                            <label for="medecin-nom">Nom</label>
+                            <input class="form-control" type="text" id="medecin-nom" placeholder="Entrez votre nom" name="nom_patient" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group input-group-icon">
+                            <label for="medecin-nom">Age</label>
+                            <input class="form-control" type="number" id="medecin-nom" name="age" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group input-group-icon">
+                            <!-- <i class="fas fa-user mt-3"></i> -->
+                            <label for="patient_sexe">Sexe</label>
+                            <select name="sexe" class="form-control" id="patient_sexe">
+                                <option value="h">Homme</option>
+                                <option value="f">Femme</option>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -220,7 +242,7 @@
                             <i class="fas fa-user-plus mr-2"></i>S'inscrire
                         </button>
                     </div>
-                </div>
+                </div><span>Vous avez deja un compte ? </span>
                 <a href="conn.php">Se Connecter</a>
             </form>
         </div>

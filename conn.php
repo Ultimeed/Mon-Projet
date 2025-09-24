@@ -1,9 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="Asset/vendor/css/bootstrap.min.css">
     <link rel="stylesheet" href="Asset/vendor/fonts/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téléconsultation Médicale</title>
+    <style>
+        :root {
+            --primary: #2a7de1;
+            --primary-dark: #1c5bb8;
+            --secondary: #4CAF50;
+            --secondary-dark: #3d8b40;
+            --admin: #f44336;
+            --admin-dark: #d32f2f;
+            --light-bg: #f8f9fa;
+            --border-color: #ddd;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .containerr {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .tab:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab.patient.active {
+            border-bottom-color: var(--primary);
+        }
+        
+        .tab.medecin.active {
+            border-bottom-color: var(--secondary);
+        }
+        
+        .tab.admin.active {
+            border-bottom-color: var(--admin);
+        }
+        
+        .form-containerr {
+            padding: 30px;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .row .form-group {
+            flex: 1;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .medecin-section button {
+            background-color: var(--secondary);
+        }
+        
+        .medecin-section button:hover {
+            background-color: var(--secondary-dark);
+        }
+        
+        .admin-section button {
+            background-color: var(--admin);
+        }
+        
+        .admin-section button:hover {
+            background-color: var(--admin-dark);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-containerr {
+                padding: 20px;
+            }
+        }
+    </style>
     <style>
         :root {
             --primary-gradient: linear-gradient(135deg, #4776E6 0%, #8E54E9 100%);
@@ -168,57 +387,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-<body class="bg-info" >
-    <div class="container-fluid" style="height: 100vh;">
-        <div class="row justify-content-center align-items-center" style="height: 100%;">
+<body class="bg-info">
+    <div class="containerr">
+        <header>
+            <div class="logo">MifiMedic</div>
+            <p>Plateforme de téléconsultation médicale</p>
+        </header>
         
-        <div class="login-card">
-                    <div class="login-header">
-                        <h2>Content de vous revoir</h2>
-                        <p>Connectez-vous pour accéder à votre compte</p>
-                    </div>
-                    
-                    <form method="post" action="App/Controllers/UserController.php?action=connexion">
-                        <div class="mb-3 input-group-icon">
+        <div class="tabs">
+            <div class="tab patient active" data-tab="patient">Patient</div>
+            <div class="tab admin" data-tab="admin">Medecin</div>
+        </div>
+        
+        <div class="form-container">
+            <!-- Formulaire Patient -->
+            <div class="form-section patient-section active px-4">
+                <h2>Connexion Patient</h2>
+                <form id="patient-form" action="App/Controllers/PatientController.php?action=connexion" method="post">
+                <div class="mb-3 input-group-icon">
                             <i class="fas fa-envelope"></i>
-                            <input type="email" class="form-control" id="email" name="login" placeholder="Adresse email" required>
+                            <input type="email" class="form-control" id="emailp" name="login" placeholder="Adresse email" required>
                         </div>
                         
                         <div class="mb-3 input-group-icon">
                             <i class="fas fa-lock"></i>
-                            <input type="password" class="form-control" id="password" name="password" placeholder="Mot de passe" required>
+                            <input type="password" class="form-control" id="passwordp" name="password" placeholder="Mot de passe" required>
                         </div>
                         
-                        <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input" id="remember">
-                            <label class="form-check-label" for="remember">Se souvenir de moi</label>
-                            <a href="#" class="float-end">Mot de passe oublié?</a>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-login w-100 text-white mb-3">Se connecter</button>
-                        
-                        <div class="divider">
-                            <span>Ou continuer avec</span>
-                        </div>
-                        
-                        <div class="social-login">
-                            <a href="#" class="social-btn google">
-                                <i class="fab fa-google"></i>
-                            </a>
-                            <a href="#" class="social-btn facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="#" class="social-btn twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                        </div>
+                        <button type="submit" class="btn  w-100 text-white mb-3">Se connecter</button>
                         
                         <div class="text-center mt-3">
                             <p>Vous n'avez pas de compte? <a href="inscription.php">S'inscrire</a></p>
                         </div>
-                    </form>
-                </div>
+                </form>
+            </div>
+            
+            <!-- Formulaire Administrateur -->
+            <div class="form-section admin-section px-4">
+                <h2>Connexion Administrateur</h2>
+                <form id="admin-form" method="post" action="App/Controllers/UserController.php?action=connexion">
+                        <div class="mb-3 input-group-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" class="form-control" id="emaila" name="login" placeholder="Adresse email" required>
+                        </div>
+                        <div class="mb-3 input-group-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" class="form-control" id="passworda" name="password" placeholder="Mot de passe" required>
+                        </div>
+                        <button type="submit" class="btn  w-100 text-white mb-3">Se connecter</button>
+                </form>
+            </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion des onglets
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.form-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-tab');
+                    
+                    // Mettre à jour les onglets actifs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Afficher la section correspondante
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.classList.contains(target + '-section')) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // // Validation des formulaires
+            // const forms = document.querySelectorAll('form');
+            // forms.forEach(form => {
+            //     form.addEventListener('submit', function(e) {
+            //         e.preventDefault();
+                    
+                    // Validation basique des mots de passe
+                    // const password = this.querySelector('input[type="password"]');
+                    // const confirmPassword = this.querySelectorAll('input[type="password"]')[1];
+                    
+                    // if (password.value !== confirmPassword.value) {
+                    //     alert('Les mots de passe ne correspondent pas.');
+                    //     return;
+                    // }
+                    
+                    // Simulation d'envoi réussi
+                    // alert('Inscription effectuée avec succès! Un email de confirmation a été envoyé.');
+                    // this.reset();
+                });
+        //     });
+        // });
+    </script>
 </body>
 </html>
