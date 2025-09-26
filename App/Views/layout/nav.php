@@ -181,7 +181,7 @@
         
     </style>
         <div class="col-md-6">
-            <h2 class=""><i class="fas fa-hospital me-2" style="color: var(--hospital-blue);"></i> Hôpital De District De Bafoussam</h2>
+            <h2 class=""><i class="fas fa-hospital"></i> Hôpital De District De Bafoussam</h2>
         </div>
         <div class="col-md-6 text-right">
             <div class="btn-group">

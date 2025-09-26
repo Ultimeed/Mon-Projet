@@ -174,3 +174,26 @@
             header('Location: ../App.php?view=medecin');
         }
     }
+    elseif ($action == 'valider') {
+        $id = $_GET['id'];
+        $result  = $rdv_model->valider($id);
+        if ($result === 0) {
+            $_SESSION['error'] = 'Echec';
+            header('Location: ../App.php?view=medecin'.'&id='.$id);
+        } else {
+            $email=$_SESSION['profil']->login;
+            $_SESSION['error'] = 'Rendez-vous confirmé vous recevrer un mail de confirmation a l\'adresse '.$email;
+            header('Location: ../App.php?view=lrdv');
+        }
+    }
+    elseif ($action == 'rejeter') {
+        $id = $_GET['id'];
+        $result  = $rdv_model->rejeter($id);
+        if ($result === 0) {
+            $_SESSION['error'] = 'Echec';
+            header('Location: ../App.php?view=medecin'.'&id='.$id);
+        } else {
+            $_SESSION['error'] = 'Vous avez rejeté ce rendez-vous';
+            header('Location: ../App.php?view=lrdv');
+        }
+    }

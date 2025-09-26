@@ -59,6 +59,7 @@
        
       }
 
+
       public function findLogin($login,$password)
       {
         $statement = 'select * from '.$this->tableName.' where login =? and password=?';
@@ -70,20 +71,20 @@
         
       }
 
-      public function findll($id)
-      {
-        $statement = 'select * from '.$this->tableName.',rendez_vous,patient where '.$this->tableName.'.id_admin=rendez_vous.medecin and rendez_vous.patient=patient.id_patient and '.$this->idTable.'=? and statut_rdv = 0';
-        $data = array(
-          $id
-        );
-        return $this->con->response($statement, true, $data);
-      }
-
       public function findAll()
       {
         $statement = 'select * from '.$this->tableName.',specialite where '.$this->tableName.'.specialite=specialite.id_spec and statut_admin = 0';
+       
+        return $this->con->response($statement, true);
+      }
 
-        return $this->con->response($statement, false);
+      public function findell($id)
+      {
+        $statement = 'select * from '.$this->tableName.',patient,rendez_vous where '.$this->tableName.'.id_admin=rendez_vous.medecin and patient.id_patient=rendez_vous.patient and '.$this->idTable.'=? and statut_rdv = 0';
+        $data = array(
+          $id
+        );
+        return $this->con->response($statement, false, $data);
 
       }
       public function find($id)
@@ -103,6 +104,18 @@
       public function med()
       {
         $statement = 'SELECT * FROM ' . $this->tableName . ',specialite WHERE '.$this->tableName.'.specialite = specialite.id_spec AND statut_admin = 0';
+        return $this->con->response($statement, false);
+      }
+
+      public function rendecon()
+      {
+        $statement = 'select * from '.$this->tableName.',patient,rendez_vous where '.$this->tableName.'.id_admin=rendez_vous.medecin and patient.id_patient=rendez_vous.patient and etat_rdv=Confirmé and statut_rdv = 0';
+        return $this->con->response($statement, false);
+      }
+
+      public function renderej()
+      {
+        $statement = 'select * from '.$this->tableName.',patient,rendez_vous where '.$this->tableName.'.id_admin=rendez_vous.medecin and patient.id_patient=rendez_vous.patient and etat_rdv=Rejeté and statut_rdv = 0';
         return $this->con->response($statement, false);
       }
 

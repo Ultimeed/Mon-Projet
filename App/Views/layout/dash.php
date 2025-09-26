@@ -23,8 +23,10 @@
                 <i class="fas fa-calendar-check"></i>
                 <h3>
                 <?php
-                        
-                    ?>
+                    $id=$_SESSION['profil']->id_patient;
+                    $rendez=$patient_model->findll($id);
+                    echo count($rendez);
+                ?>
                 </h3>
                 <p> Rendez-Vous</p>
             </div>

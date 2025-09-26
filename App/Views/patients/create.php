@@ -4,11 +4,25 @@
     <form action="Controllers/PatientController.php?action=create" method="post" id="medecin-form">
             <div class="row">
                 <div class="form-group">
-                    <label for="patient-nom" class="">Login</label>
+                    <label for="patient-nom" class="">Nom</label>
                     <input class="form-control" type="text" id="patient-nom" name="nom_patient" required>
                 </div>
             </div>
-
+            <div class="row">
+                <div class="form-group">
+                    <label for="patient-nom" class="">Date de Naissance</label>
+                    <input class="form-control" type="date" id="patient-date" name="date" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label for="patient-sex" >Sexe</label>
+                    <select name="sex" id="patient-sex" class="form-control">
+                        <option value="h">Homme</option>
+                        <option value="f">Femme</option>
+                    </select>
+                </div>
+            </div>
             <div class="form-group">
                 <label for="medecin-email">Email</label>
                 <input class="form-control" type="email" id="medecin-email" name="email_patient" required>

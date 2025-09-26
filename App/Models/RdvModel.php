@@ -77,5 +77,24 @@
         return $this->con->request($statement, $id, $data);
        
       }
+
+      public function valider($id)
+      {
+        $statement = 'update '.$this->tableName.' set etat_rdv = "Confirmé" where '.$this->idTable.'= ?';
+        $data = array(
+          $id
+        );
+        return $this->con->request($statement, $id, $data);
+      }
+
+      public function rejeter($id)
+      {
+        $statement = 'update '.$this->tableName.' set etat_rdv = "Rejeté" where '.$this->idTable.'= ?';
+        $data = array(
+          $id
+        );
+        return $this->con->request($statement, $id, $data);
+      }
+
     }
 ?>

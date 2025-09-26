@@ -8,6 +8,8 @@
         $nom = $_POST['nom_patient'];
         $email = $_POST['email_patient'];
         $pass = $_POST['password_patient'];
+        $age=$_POST['date'];
+        $sex=['sex'];
         $result = $patient_model->create($email,$nom,$pass,$age,$sex);
 
         if ($result === 0) {
@@ -18,7 +20,7 @@
         }
         else {
             $_SESSION['error'] = 'Compte cree avec succes';
-            header('Location: App.php?view=patient');
+            header('Location: ../App.php?view=patient');
         }
     }
 

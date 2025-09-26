@@ -1,7 +1,7 @@
 <div class="main-content col-md-10">
         <header>
             <div class="header-title">
-                <h1>Tableau de bord <?php if ($_SESSION['profil']->role == 'admin') { ?><?php echo'Administrateur'?>  <?php }?> Medecin</h1>
+                <h1>Tableau de bord <?php if ($_SESSION['profil']->role == 'admin') { ?><?php echo'Administrateur'?>  <?php }?> <?php if ($_SESSION['profil']->role == 'medecin') { ?><?php echo'Medecin'?>  <?php }?></h1>
                 <p>Gestion de la téléconsultation</p>
             </div>
             <button class="help-btn">
@@ -17,8 +17,8 @@
                 <i class="fas fa-user-md"></i>
                 <h3>
                     <?php
-                        $user  = $user_model->findAll();
-                            echo count($user);
+                        $user  = $user_model->med();
+                        echo count($user);
                     ?>
                 </h3>
                 <p>Médecins actifs</p>

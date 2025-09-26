@@ -188,8 +188,8 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group input-group-icon">
-                            <label for="medecin-nom">Age</label>
-                            <input class="form-control" type="number" id="medecin-nom" name="age" required>
+                            <label for="medecin-nom">Date de Naissance</label>
+                            <input class="form-control" type="date" id="medecin-nom" name="age" required>
                         </div>
                     </div>
                 </div>

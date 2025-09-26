@@ -55,7 +55,7 @@
         else {
             $_SESSION['error'] = 'Supprimer avec succes';
         }
-        header('Location: ../Appe.php?view=specialite');
+        header('Location: ../Appe.php?view=lrdv');
     }
 
     elseif ($action == 'update') {
@@ -76,3 +76,5 @@
         
 
     }
+
+    

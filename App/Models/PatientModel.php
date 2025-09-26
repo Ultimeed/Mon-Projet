@@ -28,7 +28,7 @@
 
         public function create($email, $nom, $pass, $age, $sex)
         {
-            $statement = 'insert into '.$this->tableName.' set email_patient=?, nom_patient=?, pass_patient=?, age=?, sexe=?';
+            $statement = 'insert into '.$this->tableName.' set email_patient=?, nom_patient=?, pass_patient=?, date_naiss=?, sexe=?';
             $datas = array (
                 $email,
                 $nom, 
